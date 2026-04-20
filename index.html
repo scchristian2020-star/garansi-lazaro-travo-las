@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+<title>Garansi 2 Tahun — Lazaro Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#070e1f;--card:#0d1e38;--blue:#1a75ff;--orange:#ff8a35;--dim:rgba(255,255,255,.4);--mid:rgba(255,255,255,.62);--bright:rgba(255,255,255,.88)}
+html,body{height:100%}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--mid);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;align-items:center;padding:40px 20px 60px;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(26,117,255,.13),transparent 65%)}
+.wrap{width:100%;max-width:440px;position:relative;z-index:1}
+.brand{font:700 11px/1 'Inter';letter-spacing:2.5px;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.brand b{color:#4d9fff}
+h1{font:900 52px/1 'Inter';color:#fff;letter-spacing:-2.5px;margin-bottom:6px}
+h1 span{color:#4d9fff}
+.sub{font:400 13px/1.5 'Inter';color:var(--dim);margin-bottom:20px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:16px;overflow:hidden}
+.card-scroll{max-height:calc(100vh - 220px);overflow-y:auto;padding:20px;scrollbar-width:thin;scrollbar-color:rgba(26,117,255,.3) transparent}
+.card-scroll::-webkit-scrollbar{width:3px}
+.card-scroll::-webkit-scrollbar-thumb{background:rgba(26,117,255,.4);border-radius:3px}
+.lbl{font:700 10px/1 'Inter';letter-spacing:1.2px;text-transform:uppercase;color:var(--orange);margin:16px 0 7px}
+.lbl:first-child{margin-top:0}
+ul.pts{list-style:none;display:flex;flex-direction:column;gap:5px}
+ul.pts li{font:400 13px/1.55 'Inter';color:var(--mid);padding-left:13px;position:relative}
+ul.pts li::before{content:'·';position:absolute;left:1px;font-size:18px;line-height:1;color:var(--dim)}
+hr{border:none;border-top:1px solid rgba(255,255,255,.07);margin:14px 0}
+.tier{border-left:3px solid var(--blue);background:rgba(255,255,255,.03);border-radius:0 8px 8px 0;padding:10px 13px;margin-bottom:9px}
+.tier.o{border-color:var(--orange)}
+.tier-name{font:700 12px/1 'Inter';color:var(--bright);margin-bottom:4px}
+.tier-desc{font:400 12px/1.5 'Inter';color:var(--dim)}
+.tier-desc b{color:var(--bright)}
+.konf-divider{border-top-color:rgba(26,117,255,.2)}
+.konf-label{font:700 10px/1 'Inter';letter-spacing:1.2px;text-transform:uppercase;color:#4d9fff;margin-bottom:12px}
+.chk{display:flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;cursor:pointer;user-select:none;transition:.2s;margin-bottom:10px}
+.chk:hover{border-color:rgba(26,117,255,.35)}
+.chk.on{border-color:rgba(26,117,255,.5);background:rgba(26,117,255,.07)}
+.chk-box{width:18px;height:18px;border-radius:4px;border:2px solid rgba(255,255,255,.22);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:.2s}
+.chk.on .chk-box{background:var(--blue);border-color:var(--blue)}
+.ico{width:10px;height:10px;stroke:#fff;stroke-width:2.5;fill:none;opacity:0;transform:scale(.4);transition:.2s}
+.chk.on .ico{opacity:1;transform:scale(1)}
+.chk-txt{font:500 12px/1.4 'Inter';color:var(--bright)}
+.btn{width:100%;padding:14px;border-radius:10px;border:none;background:var(--blue);color:#fff;font:700 13px/1 'Inter';cursor:pointer;box-shadow:0 4px 18px rgba(26,117,255,.35);transition:.2s;position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);transform:translateX(-100%);transition:.5s}
+.btn:hover::after{transform:translateX(100%)}
+.btn:hover{background:#1565e0;transform:translateY(-1px);box-shadow:0 6px 24px rgba(26,117,255,.5)}
+.btn:disabled{opacity:.3;cursor:not-allowed;transform:none;box-shadow:none}
+.btn:disabled::after{display:none}
+.modal{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:.2s}
+.modal.show{opacity:1;visibility:visible}
+.mbox{background:var(--card);border:1px solid rgba(26,117,255,.2);border-radius:18px;padding:30px 24px;width:100%;max-width:340px;text-align:center;transform:translateY(14px) scale(.93);transition:.2s}
+.modal.show .mbox{transform:none}
+.mbox .em{font-size:40px;margin-bottom:12px}
+.mbox h3{font:700 18px/1.2 'Inter';color:#fff;margin-bottom:8px}
+.mbox p{font:400 13px/1.6 'Inter';color:var(--dim);margin-bottom:20px}
+.btn-ghost{width:100%;padding:12px;border-radius:10px;margin-top:8px;background:transparent;border:1px solid rgba(255,255,255,.1);color:var(--dim);font:600 13px/1 'Inter';cursor:pointer;transition:.15s}
+.btn-ghost:hover{border-color:rgba(255,255,255,.25);color:#fff}
+@media(max-width:380px){h1{font-size:40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Lazar<b>o</b> Professional</div>
+  <h1>GARANSI <span>2</span><br>TAHUN</h1>
+  <p class="sub">Syarat &amp; ketentuan garansi resmi mesin Lazaro.</p>
+
+  <div class="card">
+    <div class="card-scroll">
+
+      <div class="lbl">Garansi Tidak Berlaku Untuk</div>
+      <ul class="pts">
+        <li>Aksesori dan barang habis pakai (kabel las, selang, dll).</li>
+      </ul>
+
+      <hr/>
+
+      <div class="lbl">Garansi Ditolak Apabila</div>
+      <ul class="pts">
+        <li>Mesin pernah dibuka di luar service center resmi.</li>
+        <li>Terjadi kesalahan pemakaian atau voltage.</li>
+        <li>Mesin telah dimodifikasi.</li>
+        <li>Kerusakan akibat terjatuh atau benturan.</li>
+        <li>Potongan kartu garansi tidak dibawa.</li>
+      </ul>
+
+      <hr/>
+
+      <div class="lbl">Periode Garansi</div>
+      <div class="tier">
+        <div class="tier-name">Garansi 1 — Bulan 1–3</div>
+        <div class="tier-desc">1× penggantian spare part <b>gratis</b>.</div>
+      </div>
+      <div class="tier o">
+        <div class="tier-name">Garansi 2 — Bulan 4–24</div>
+        <div class="tier-desc">Diskon spare part <b>60%</b>, bisa berkali-kali.</div>
+      </div>
+
+      <hr/>
+
+      <ul class="pts">
+        <li>Biaya pengiriman service ditanggung pemakai.</li>
+        <li>Kartu garansi dikembalikan maks. <b style="color:var(--bright)">10 hari</b> setelah beli.</li>
+      </ul>
+
+      <hr class="konf-divider"/>
+      <div class="konf-label">✅ Konfirmasi Persetujuan</div>
+
+      <div class="chk" id="chk" onclick="toggle()">
+        <div class="chk-box">
+          <svg class="ico" viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9.5 10.5,2.5"/></svg>
+        </div>
+        <span class="chk-txt">Saya telah membaca &amp; menyetujui syarat garansi 2 tahun</span>
+      </div>
+
+      <button class="btn" id="btn" disabled onclick="openModal()">Konfirmasi &amp; Lanjutkan →</button>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="mbox">
+    <div class="em">✅</div>
+    <h3>Garansi Dikonfirmasi!</h3>
+    <p>Anda telah menyetujui syarat &amp; ketentuan.<br>Silakan lanjutkan mengisi formulir garansi.</p>
+    <button class="btn" onclick="goForm()">📋 Isi Form Garansi</button>
+    <button class="btn-ghost" onclick="closeModal()">Tutup</button>
+  </div>
+</div>
+
+<script>
+  const chk=document.getElementById('chk'), btn=document.getElementById('btn'), modal=document.getElementById('modal');
+  let ok=false;
+  function toggle(){chk.classList.toggle('on',ok=!ok);btn.disabled=!ok}
+  function openModal(){if(ok)modal.classList.add('show')}
+  function closeModal(){modal.classList.remove('show')}
+  function goForm(){closeModal();setTimeout(()=>window.close(),300)}
+</script>
+</body>
+</html>
